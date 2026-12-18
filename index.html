@@ -5,52 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Penobree BBQ Grill</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="pb">
+<header>
+  <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#e4491c"/><path d="M24 7c2 6 9 10 9 19a9 9 0 0 1-18 0c0-4 2-6 4-8-.4 3 1 5 3 5-1-5-1-10 2-16z" fill="#f7a823"/><path d="M10 38 38 12" stroke="#1b1411" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <div><div class="brand">PENOBREE <b>BBQ GRILL</b></div><div class="sub">Kan-anan sa Bay-bay · Plaza BBQ</div></div>
+  <div id="hu"></div>
+</header>
+<main id="app"><div class="card">Loading…</div></main>
+<nav id="nav"></nav>
+</div>
+<script>
+window.addEventListener('error',function(e){
+  var d=document.createElement('pre');
+  d.style.cssText='color:#fff;background:#c4361f;padding:10px;margin:0;white-space:pre-wrap;font-size:12px';
+  d.textContent='Error: '+e.message+' ('+(e.filename||'').split('/').pop()+':'+e.lineno+')';
+  document.body.insertBefore(d,document.body.firstChild);
+});
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-body{margin:0;background:#f3ebdd}
-#pb{--ink:#241a15;--mut:#7a6c60;--line:#e6dccd;--ember:#e4491c;--flame:#f7a823;--char:#1b1411;--win:#1f8a4c;--winbg:#e3f3e8;--loss:#c4361f;--lossbg:#fde6e2;
- max-width:620px;margin:0 auto;min-height:100vh;background:#fbf6ee;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;padding-bottom:84px}
-#pb *{box-sizing:border-box}
-#pb header{background:var(--char);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
-#pb .brand{font-weight:800;letter-spacing:.5px;font-size:17px}
-#pb .brand b{color:var(--flame)}
-#pb .sub{font-size:12px;color:#cdbfb1}
-#pb #hu{margin-left:auto;text-align:right;font-size:12px;color:#cdbfb1}
-#pb #hu button{margin-top:3px;
-               font:inherit;font-size:12px;background:none;border:1px solid #6b5f55;color:#fff;border-radius:7px;padding:3px 9px;cursor:pointer}
-#pb main{padding:12px}
-#pb .card{background:#fff;border
-  :1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-#pb h2{font-size:16px;margin:0 0 8px}
-#pb .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-#pb .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
-#pb .kpi small{display:block;color:var(--mut);font-size:12px}
-#pb .kpi b{font-size:19px}
-#pb .pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-#pb .pill{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
-#pb .pill.on{background:var(--char);color:#fff;border-color:var(--char)}
-#pb .row{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#pb .mut{color:var(--mut);font-size:13px}
-#pb .bar{height:7px;background:#f1e8da;border-radius:4px;margin-top:4px}
-#pb .bar i{display:block;height:7px;border-radius:4px}
-#pb input,#pb select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
-#pb .btn{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:9px;padding:9px 13px;background:var(--ember);color:#fff;cursor:pointer}
-#pb .btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
-#pb .btn.dark{background:var(--char)}
-#pb .btn.sm{padding:6px 10px;font-size:13px}
-#pb .err{color:var(--loss);font-size:13px;min-height:18px;margin:5px 0}
-#pb .ok{color:var(--win);font-size:13px;min-height:18px;margin:5px 0}
-#pb .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
-#pb .tile{text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px;font:inherit;cursor:pointer;color:var(--ink);display:block;width:100%}
-#pb .tile b{display:block;font-size:14px}
-#pb .tile span{font-size:12px;color:var(--mut)}
-#pb .tbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}
-#pb .tb{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 2px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink);min-height:46px;line-height:1.2}
-#pb .tb small{display:block;font-size:10px;color:var(--mut)}
-#pb .tb.sel{background:var(--char);color:#fff;border-color:var(--char)}
-#pb .tb.sel small{color:#cdbfb1}
-#pb .tb.busy{background:#fdecc8;border-color:#f0cf8a;color:#8a5a00}
-#pb .tb.busy small{color:#8a5a00}
-#pb .tag{font-size:12px;padding:2px 9px;border-radius:999px;font-weight:500;white-space:nowrap}
-#pb .line{padding:6px
-          
+<script src="app.js?v=1"></script>
+</body>
+</html>
