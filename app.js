@@ -12,8 +12,8 @@ const SC={New:['#fdecc8','#8a5a00'],Preparing:['#fde0d6','#a3300f'],Ready:['#e3f
 function fresh(){return {v:3,menu:DEF.map(x=>({...x})),users:USERS.map(x=>({...x})),be:{b1:15000,b2:10000},tables:{b1:12,b2:10},stock:{},exp:{},orders:[],seq:3821,sseq:0}}
 
 /* ---------- SUPABASE: PUT YOUR TWO VALUES HERE ---------- */
-const SB_URL='YOUR_PROJECT_URL';
-const SB_KEY='YOUR_ANON_KEY';
+const SB_URL='https://uyesecpctqkisivjwdhv.supabase.co';
+const SB_KEY='sb_publishable_mowFSJd9tiIYRoLqkjgdIg_n4pxXXVi';
 /* -------------------------------------------------------- */
 const db=supabase.createClient(SB_URL,SB_KEY);
 let S=fresh(),snap={},pool=[],refilling=false,chain=Promise.resolve();
